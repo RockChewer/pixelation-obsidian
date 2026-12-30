@@ -55,6 +55,8 @@ A pixel-art Obsidian theme inspired by one-colour dungeon tiles. Every icon is a
 
 ## Install
 
+**In Obsidian:** go to Settings > Appearance > Themes > Manage, search for **Pixelation**, then install and use it.
+
 **Manually:** copy `theme.css` and `manifest.json` into `<your vault>/.obsidian/themes/Pixelation/`, then pick Pixelation under Settings > Appearance > Themes.
 
 ## Credits
@@ -62,6 +64,8 @@ A pixel-art Obsidian theme inspired by one-colour dungeon tiles. Every icon is a
 Inspired by the [Urizen 1Bit Tileset](https://vurmux.itch.io/urizen-onebit-tileset) by **vurmux**, a huge set of 12x12 one-colour tiles released under CC0. Thank you for sharing it!
 
 The icons, scenery and pixel font in this theme were made for it; none of the tileset's files are included.
+
+Thank you to **WhiskyCola** for helping test the theme.
 
 ## License
 
