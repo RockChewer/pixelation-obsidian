@@ -11,7 +11,7 @@ A pixel-art Obsidian theme inspired by one-colour dungeon tiles. Every icon is a
 ## Features
 
 - **One colour per tile:** icons, callouts and buttons each use a single colour. Selected items and hovered buttons swap their two colours.
-- **Pixel font:** notes, headings, menus and the file list use a pixel font made for this theme, in regular and bold. Code keeps its own font. If you'd rather read long notes in your own font, set it to headings only in Style Settings.
+- **Pixel font:** notes, headings, menus and the file list use a pixel font made for this theme, in regular and bold. Code keeps its own font, and canvas cards switch to your normal font when zoomed out. If you'd rather read long notes in your own font, set it to headings only in Style Settings.
 - **File list:** folders are chests that open and close, notes are scrolls, and bases, canvases, PDFs, images, audio and video each have their own icon.
 - **Sidebar scenery:** a small landscape sits at the foot of the left sidebar, with a moon in dark mode and a sun in light mode. The right sidebar has mountains and a lake.
 - **New tab scenery:** a castle and village stand below the buttons of an empty new tab.
@@ -47,7 +47,7 @@ A pixel-art Obsidian theme inspired by one-colour dungeon tiles. Every icon is a
 
 ## Notes
 
-- **Style Settings:** with the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin you can turn off the pixel font, file icons, outline, tag and link icons, toolbar and menu icons, window buttons, callout icons, code windows, sidebar scenery (left and right), new tab scenery, title bar scenery or tile grid. You can also use the pixel font for everything or for headings only, pick a picture frame (thin, gold gallery or none), set how bright the tile grid is (faint, medium or strong) and stretch the status bar along the whole window.
+- **Style Settings:** with the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin you can turn off the pixel font (everywhere or only on canvases), file icons, outline, tag and link icons, toolbar and menu icons, window buttons, callout icons, code windows, sidebar scenery (left, right, and on phones and tablets), new tab scenery, title bar scenery or tile grid. You can also use the pixel font for everything or for headings only, pick a picture frame (thin, gold gallery or none), set how bright the tile grid is (faint, medium or strong) and stretch the status bar along the whole window.
 - **Accent color:** the theme uses its own colours, so Obsidian's accent color setting has no effect.
 - **Font:** the pixel font covers Latin letters, including accented ones. Other scripts use your normal font.
 - **Corners:** on devices that don't support stepped corners yet, they are square instead.

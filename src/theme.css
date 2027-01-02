@@ -1,5 +1,5 @@
 /*
-Pixelation 1.0.0 by Clay (RockChewer). An Obsidian theme built from one-colour pixel tiles.
+Pixelation 1.0.1 by Clay (RockChewer). An Obsidian theme built from one-colour pixel tiles.
 Inspired by the Urizen 1Bit Tileset by vurmux (CC0): https://vurmux.itch.io/urizen-onebit-tileset
 The icons, scenery and pixel font here were drawn for this theme; none of the tileset's files are included.
 */
@@ -34,6 +34,12 @@ settings:
             -
                 label: Headings only
                 value: px-font-headings
+    -
+        id: px-no-canvas-font
+        title: Turn off the pixel font on canvases
+        description: Canvas cards and labels always use your normal fonts. Without this, they use the pixel font up close and switch to your normal fonts when you zoom out, where pixel letters would blur.
+        type: class-toggle
+        default: false
     -
         id: px-no-file-icons
         title: Turn off file icons
@@ -96,7 +102,13 @@ settings:
     -
         id: px-no-scene
         title: Turn off the left sidebar scenery
-        description: Hides the little landscape at the foot of the left sidebar and gives the file list that space back.
+        description: Hides the little landscape at the foot of the left sidebar and gives the file list that space back. For computers.
+        type: class-toggle
+        default: false
+    -
+        id: px-no-scene-mobile
+        title: Turn off the left sidebar scenery on phones and tablets
+        description: Hides the little landscape above the vault name and gives the file list that space back.
         type: class-toggle
         default: false
     -
@@ -836,6 +848,79 @@ body:not(.px-no-font):not(.px-font-headings) :is(mark, .cm-highlight) {
   padding-inline: var(--px);
 }
 
+/* canvases: once zoomed out so far that the pixel strokes are about one screen pixel wide they smear, so cards switch to the reader's own fonts.
+   Obsidian's --zoom-multiplier is 1 / sqrt(zoom); --px-far turns 1 past the limit, or always when Style Settings asks for it */
+@property --px-far {
+  syntax: '<integer>';
+  inherits: true;
+  initial-value: 0;
+}
+body {
+  --px-far-at: 1.15;
+}
+@media (min-resolution: 1.4dppx) {
+  body {
+    --px-far-at: 1.38;
+  }
+}
+@media (min-resolution: 1.9dppx) {
+  body {
+    --px-far-at: 1.58;
+  }
+}
+.canvas-wrapper {
+  --px-far: round(down, min(1, var(--zoom-multiplier, 1) / var(--px-far-at)), 1);
+}
+body.px-no-canvas-font,
+body.px-no-canvas-font .canvas-wrapper {
+  --px-far: 1;
+}
+@container style(--px-far: 1) {
+  body:not(.px-no-font) .canvas-wrapper .canvas.canvas,
+  body:not(.px-no-font) > .markdown-source-view.markdown-source-view.markdown-source-view {
+    --table-text-size: var(--font-text-size);
+    --table-header-size: var(--font-text-size);
+    --px-plain: var(--font-text-override, '??'), var(--font-text-theme, '??'), var(--font-default, sans-serif);
+    --px-body: var(--px-plain);
+    --px-font: var(--px-plain);
+    --font-text: var(--px-plain);
+    --font-interface: var(--font-interface-override, '??'), var(--font-interface-theme, '??'), var(--font-default, sans-serif);
+    --font-preferred-size: var(--font-text-size);
+    --code-size: var(--font-smaller);
+    --inline-title-font: var(--px-plain);
+    --inline-title-size: 1.618em;
+    --h1-font: var(--px-plain);
+    --h2-font: var(--px-plain);
+    --h3-font: var(--px-plain);
+    --h4-font: var(--px-plain);
+    --h5-font: var(--px-plain);
+    --h6-font: var(--px-plain);
+    --h1-size: 1.618em;
+    --h2-size: 1.462em;
+    --h3-size: 1.318em;
+    --h4-size: 1.188em;
+    --h5-size: 1.076em;
+    --h6-size: 1em;
+    --h2-weight: 680;
+    --h3-weight: 660;
+    --h4-weight: 640;
+    --h5-weight: 620;
+    --h6-weight: 600;
+  }
+  body:not(.px-no-font) .canvas-wrapper .canvas.canvas {
+    font-family: var(--font-interface);
+  }
+  body:not(.px-no-font) .canvas-wrapper .canvas.canvas .callout-title-inner,
+  body:not(.px-no-font) > .markdown-source-view.markdown-source-view.markdown-source-view .callout-title-inner {
+    font-size: var(--font-text-size);
+    font-weight: 600;
+  }
+  body:not(.px-no-font) .canvas-wrapper .canvas.canvas .canvas-node {
+    --h1-size: 1.618em;
+    --h2-size: 1.462em;
+  }
+}
+
 /* narrow panes: smaller titles, so long words don't split */
 .workspace-leaf-content[data-type='markdown'] > .view-content {
   container: px-note / inline-size;
@@ -895,7 +980,7 @@ body:not(.px-no-grid) .workspace-drawer {
   background-size: 24px 24px;
 }
 body:not(.px-no-grid) .workspace-split:is(.mod-primary-split, .mod-secondary-split, .mod-left-split, .mod-right-split) :is(.workspace-tabs, .workspace-leaf, .workspace-leaf-content, .workspace-tab-container),
-body:not(.px-no-grid) .workspace-drawer :is(.workspace-leaf, .workspace-leaf-content) {
+body:not(.px-no-grid) .workspace-drawer.workspace-drawer :is(.workspace-drawer-inner, .workspace-drawer-active-tab-container, .workspace-leaf, .workspace-leaf-content) {
   background-color: transparent;
 }
 .theme-dark.px-grid-medium {
@@ -938,6 +1023,29 @@ body:not(.px-no-scene):not(.is-mobile) .workspace-split:is(.mod-primary-split, .
     margin-top: 0;
   }
   body:not(.px-no-scene):not(.is-mobile) .workspace-split:is(.mod-primary-split, .mod-left-split) > .workspace-sidedock-vault-profile::before {
+    display: none;
+  }
+}
+/* phones and tablets: the same strip, above the vault name */
+body.is-mobile:not(.px-no-scene-mobile) .workspace-drawer:is(.mod-primary, .mod-left) .workspace-drawer-header {
+  position: relative;
+  margin-top: calc(34 * var(--px-scene-dot) + var(--px));
+}
+body.is-mobile:not(.px-no-scene-mobile) .workspace-drawer:is(.mod-primary, .mod-left) .workspace-drawer-header::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: calc(34 * var(--px-scene-dot));
+  background: var(--px-scene) left bottom / auto 100% repeat-x;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+@media (max-height: 520px) {
+  body.is-mobile:not(.px-no-scene-mobile) .workspace-drawer:is(.mod-primary, .mod-left) .workspace-drawer-header {
+    margin-top: 0;
+  }
+  body.is-mobile:not(.px-no-scene-mobile) .workspace-drawer:is(.mod-primary, .mod-left) .workspace-drawer-header::before {
     display: none;
   }
 }
@@ -2174,6 +2282,18 @@ body:not(.px-no-callout-icons) {
 .callout-content > :last-child {
   margin-bottom: 0;
 }
+/* narrow callouts: long words wrap instead of being cut off, except in tables, which scroll */
+.callout-title-inner,
+.callout-content :is(p, li, h1, h2, h3, h4, h5, h6, :not(td, th) > a) {
+  overflow-wrap: anywhere;
+}
+.callout:is([data-callout='cols'], [data-callout='columns'], [data-callout='multi-column']) .callout-content :is(p, a) {
+  hyphens: auto;
+}
+.callout:is([data-callout='cols'], [data-callout='col'], [data-callout='columns'], [data-callout='multi-column']),
+.is-phone .callout {
+  --callout-content-indent: 0px;
+}
 .markdown-rendered hr,
 .markdown-source-view.mod-cm6 .hr hr,
 .markdown-source-view.mod-cm6 hr {
@@ -2681,6 +2801,20 @@ body:not(.is-mobile):not(.px-status-strip) .canvas-card-menu {
 .canvas-group-label {
   border-radius: var(--px-r);
 }
+/* cards when zoomed far out: big icon and name */
+body:not(.px-no-ui-icons) .canvas-icon-placeholder.canvas-icon-placeholder > svg.svg-icon.svg-icon {
+  width: 100%;
+  height: 100%;
+  opacity: .7;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+.canvas-node-placeholder.canvas-node-placeholder {
+  align-items: safe center;
+  padding: 12px;
+  font-size: 40px;
+  line-height: 1.2;
+}
 
 /* ---------- Bases ---------- */
 .bases-group-heading {
@@ -2936,6 +3070,9 @@ body:not(.px-no-font):not(.px-font-headings) {
 body:not(.px-no-font):not(.px-font-headings) .canvas-node {
   --h1-size: max(1em, 1em);
   --h2-size: max(1em, 1em);
+}
+.canvas-wrapper {
+  --px-far: min(1, var(--zoom-multiplier, 1) / var(--px-far-at));
 }
 @container px-note (max-width: 420px) {
 body:not(.is-phone):not(.px-no-font) :is(.markdown-preview-view, .markdown-source-view) {
